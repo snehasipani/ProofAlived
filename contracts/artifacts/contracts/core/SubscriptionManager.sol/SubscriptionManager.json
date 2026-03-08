@@ -1,0 +1,222 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "SubscriptionManager",
+  "sourceName": "contracts/core/SubscriptionManager.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "name": "SubscriptionCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "sponsor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "contentId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "SubscriptionCreated",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "name": "cancelSubscription",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "contentId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "interval",
+          "type": "uint256"
+        }
+      ],
+      "name": "createSubscription",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "subscriptionCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "subscriptions",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "sponsor",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "contentId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amountPerCycle",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "interval",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lastPayment",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "active",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608080604052346075573315605f5760008054336001600160a01b0319821681178355916001600160a01b03909116907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a36104ea908161007b8239f35b631e4fbdf760e01b600052600060045260246000fd5b600080fdfe608080604052600436101561001357600080fd5b60003560e01c908163173b6d90146104705750806321235083146103965780632d5bbf6014610326578063715018a6146102cd5780638da5cb5b146102a4578063a71b6cd0146100fe5763f2fde38b1461006c57600080fd5b346100f95760203660031901126100f9576004356001600160a01b038116908190036100f95761009a61048b565b80156100e357600080546001600160a01b03198116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b631e4fbdf760e01b600052600060045260246000fd5b600080fd5b60403660031901126100f957600435602435341561027257801561023a57600154600019811461022457600101908160015560405160c081019181831067ffffffffffffffff84111761020e5760059260405233825260208201908582526040830134815260608401918252608084019242845260a085019660018852600052600260205260406000209460018060a01b039051166bffffffffffffffffffffffff60a01b865416178555516001850155516002840155516003830155516004820155019051151560ff801983541691161790557f15bc7fb1465b291df82a6f54fa1cad8d565a3534e3bc5e2d2811004211dbeeaa606060015492604051903382526020820152346040820152a2005b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052601160045260246000fd5b60405162461bcd60e51b815260206004820152601060248201526f125b9d985b1a59081a5b9d195c9d985b60821b6044820152606490fd5b60405162461bcd60e51b815260206004820152600a6024820152694e6f2066756e64696e6760b01b6044820152606490fd5b346100f95760003660031901126100f9576000546040516001600160a01b039091168152602090f35b346100f95760003660031901126100f9576102e661048b565b600080546001600160a01b0319811682556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a3005b346100f95760203660031901126100f957600435600052600260205260c0604060002060018060a01b0381541690600181015490600281015460038201549060ff6005600485015494015416936040519586526020860152604085015260608401526080830152151560a0820152f35b346100f95760203660031901126100f957600435600081815260026020526040902080546001600160a01b0316330361043d57600501805460ff8116156104045760ff191690557fbd2bcea75d16a85f005cd83447e0de57341bf926fe7419e6d553663e91ab4da7600080a2005b60405162461bcd60e51b8152602060048201526011602482015270105b1c9958591e4818d85b98d95b1b1959607a1b6044820152606490fd5b60405162461bcd60e51b815260206004820152600b60248201526a2737ba1039b837b739b7b960a91b6044820152606490fd5b346100f95760003660031901126100f9576020906001548152f35b6000546001600160a01b0316330361049f57565b63118cdaa760e01b6000523360045260246000fdfea2646970667358221220df56fb6101fc3cbd3a9ce16071e476b5ce59f8083a628ebbe5e4ac308ac0565464736f6c634300081c0033",
+  "deployedBytecode": "0x608080604052600436101561001357600080fd5b60003560e01c908163173b6d90146104705750806321235083146103965780632d5bbf6014610326578063715018a6146102cd5780638da5cb5b146102a4578063a71b6cd0146100fe5763f2fde38b1461006c57600080fd5b346100f95760203660031901126100f9576004356001600160a01b038116908190036100f95761009a61048b565b80156100e357600080546001600160a01b03198116831782556001600160a01b0316907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a3005b631e4fbdf760e01b600052600060045260246000fd5b600080fd5b60403660031901126100f957600435602435341561027257801561023a57600154600019811461022457600101908160015560405160c081019181831067ffffffffffffffff84111761020e5760059260405233825260208201908582526040830134815260608401918252608084019242845260a085019660018852600052600260205260406000209460018060a01b039051166bffffffffffffffffffffffff60a01b865416178555516001850155516002840155516003830155516004820155019051151560ff801983541691161790557f15bc7fb1465b291df82a6f54fa1cad8d565a3534e3bc5e2d2811004211dbeeaa606060015492604051903382526020820152346040820152a2005b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052601160045260246000fd5b60405162461bcd60e51b815260206004820152601060248201526f125b9d985b1a59081a5b9d195c9d985b60821b6044820152606490fd5b60405162461bcd60e51b815260206004820152600a6024820152694e6f2066756e64696e6760b01b6044820152606490fd5b346100f95760003660031901126100f9576000546040516001600160a01b039091168152602090f35b346100f95760003660031901126100f9576102e661048b565b600080546001600160a01b0319811682556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a3005b346100f95760203660031901126100f957600435600052600260205260c0604060002060018060a01b0381541690600181015490600281015460038201549060ff6005600485015494015416936040519586526020860152604085015260608401526080830152151560a0820152f35b346100f95760203660031901126100f957600435600081815260026020526040902080546001600160a01b0316330361043d57600501805460ff8116156104045760ff191690557fbd2bcea75d16a85f005cd83447e0de57341bf926fe7419e6d553663e91ab4da7600080a2005b60405162461bcd60e51b8152602060048201526011602482015270105b1c9958591e4818d85b98d95b1b1959607a1b6044820152606490fd5b60405162461bcd60e51b815260206004820152600b60248201526a2737ba1039b837b739b7b960a91b6044820152606490fd5b346100f95760003660031901126100f9576020906001548152f35b6000546001600160a01b0316330361049f57565b63118cdaa760e01b6000523360045260246000fdfea2646970667358221220df56fb6101fc3cbd3a9ce16071e476b5ce59f8083a628ebbe5e4ac308ac0565464736f6c634300081c0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}
